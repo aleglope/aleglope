@@ -1,9 +1,9 @@
 # combivideo: combinaciones controladas por el creador y vídeo reproducible
 
-[Volver al perfil](../README.md) · [English](combivideo.md)
+[Volver al perfil](../README.es.md) · [English](combivideo.md)
 
 **Proyecto personal experimental · definición de producto, UX para creadores e ingeniería multimedia**  
-**Fecha de corte: 29 de octubre de 2026**
+**Implementación de octubre de 2026 · Pruebas revisadas en diciembre**
 
 combivideo convierte clips alternativos en un conjunto de montajes permitidos. El creador define segmentos, variantes y transiciones; un mismo proyecto puede reproducir distintas combinaciones en la web o exportar archivos de vídeo convencionales. Una semilla permite reproducir el camino elegido con el mismo manifiesto.
 
@@ -96,6 +96,6 @@ Los recorridos continuos resumen implementación; los discontinuos conservan fro
 
 ## Evidencia y aprendizajes
 
-El relato se apoya en decisiones fechadas, revisión de fuentes, pruebas focales, comprobaciones de medios y registros históricos de aceptación. Las comprobaciones originales de la aplicación no se reejecutaron para este caso y los cambios locales posteriores no se tratan como entrega aceptada. No se atribuyen resultados de adopción, ingresos o rendimiento publicitario.
+El 14 de diciembre de 2026 pasaron 52 pruebas locales de la especificación del manifiesto. Cubren la validación del grafo de escenas, el recuento y la enumeración de caminos, el muestreo y la selección por semilla. Las comprobaciones de exportación y reproducción en dispositivos conservan el alcance histórico de la tabla anterior.
 
 El aprendizaje conecta control creativo, caminos finitos, elecciones reproducibles, segmentos compatibles y salidas acotadas. La entrega completa sigue requiriendo observación en su dispositivo objetivo.

@@ -3,7 +3,7 @@
 [Back to profile](../README.md) · [Español](rastro.es.md)
 
 **Personal project · product definition, research UX and full-stack development**  
-**Status snapshot: 29 October 2026**
+**October 2026 implementation · Tests revisited in December**
 
 Rastro is a local application for product and supplier research. It turns a name, reference, link or photograph into a purchase brief the user confirms, then presents findings with evidence and unresolved conditions. Its central challenge is explaining a decision when product identity, compatibility, delivery and costs remain uncertain.
 
@@ -52,6 +52,8 @@ flowchart TD
 
 The comparison accounts for complete packs, quantities, taxes, transport, minimums, currency and relevant conditions. A product price and a delivered order total have different meanings. Missing evidence leaves the corresponding total pending; a saving needs a comparable reference. This limits how often the interface can display a definitive answer, but makes the answer easier to assess. An exact calculation cannot compensate for an incorrect product match or an unconfirmed input.
 
+One test asks for three units from a supplier that sells pairs. The smallest order that covers the request is two packs, or four units. If shipping is unknown, the delivered total stays open.
+
 ### 5. Treat an uncertain paid call as a recovery decision
 
 Research runs in a separate local worker with persistent jobs and a journal of paid operations. Known responses can be reused after interruption. When a provider may have charged but its response is missing, execution pauses instead of automatically repeating the call. A retry requires acknowledging that uncertainty and preserves the earlier reservation. This introduces a human recovery step in exchange for avoiding an unexamined duplicate expense.
@@ -94,7 +96,7 @@ The implementation combines a React interface, a Node.js API, a separate worker 
 
 ## Evidence and lessons
 
-The latest implementation record is from 23 October; subsequent commercial requirements are dated 26 October. Historical checks cover behavior, database persistence, recovery and browser journeys. They were not rerun for this case. Offline development evaluations used synthetic examples and assisted labels, not an independent commercial benchmark.
+On 14 December 2026, 37 selected local tests passed across purchasing rules, evidence, persistence and recovery. One simulates an interruption after page extraction and before the model response is recorded. Reopening the job preserves the extraction and avoids repeating the uncertain paid call. These are controlled tests. Independent commercial evaluation remains open.
 
 The small real trials did not confirm fully eligible offers or a material purchasing saving in that sample. Real investigation across 200–300 pages and general commercial accuracy remain unvalidated. Those limits keep the case focused on product decisions, implemented behavior and what still needs testing.
 

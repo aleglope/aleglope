@@ -3,7 +3,7 @@
 [Back to profile](../README.md) · [Español](combivideo.es.md)
 
 **Personal experimental project · product definition, authoring UX and multimedia engineering**  
-**Status snapshot: 29 October 2026**
+**October 2026 implementation · Tests revisited in December**
 
 combivideo turns alternative clips into a set of permitted montages. A creator defines the segments, variants and transitions; the same project can play different combinations on the web or export flat video files. A seed makes a chosen path reproducible for the same manifest.
 
@@ -96,6 +96,6 @@ Solid paths summarize implementation; dashed paths retain integration and valida
 
 ## Evidence and lessons
 
-The account rests on dated decisions, source review, focused tests, media checks and historical acceptance records. Those original application checks were not rerun for this case, and newer local changes are not treated as accepted delivery. No adoption, revenue or advertising-performance outcome is claimed.
+On 14 December 2026, 52 local manifest tests passed. They cover scene graph validation, path counting, enumeration, sampling and seeded selection. Export and device playback retain the historical scope in the table above.
 
 The lesson connects creative control with finite paths, reproducible choices, compatible segments and bounded outputs. Complete delivery still needs observation on its target device.

@@ -1,106 +1,63 @@
-# Velvet: product decisions, design and shared operations
+# Velvet · Two tattoo studios, one appointment system
 
-[Back to profile](../README.md) · [Español](velvet.es.md)
+[Profile](../README.md) · [Español](velvet.es.md) · [Velvet Tattoo Studio](https://velvetatto.com/) · [El Camino Tattoo](https://elcaminotattoo.es/) · [Velvet Academy](https://velvettattooacademy.es/)
 
-**Client project · product definition, UX, visual direction and full-stack development**  
-**Status snapshot: 27 October 2026**
+**Client work · Product design, full-stack engineering and rollout · December 2026**
 
-I am developing a digital ecosystem around Velvet Tattoo Studio, El Camino Tattoo and their related academy. My work connects audience positioning, customer journeys and interactive websites with the operational tools used to handle requests, appointments and documents. A central challenge is preserving each brand's experience while giving the team a coherent system behind it.
+Three friends finish the Camino de Santiago and want to get tattooed together. Each chooses a different design. The studio has two workstations available. Can all three finish in time, and what happens if someone else takes a slot while the group is deciding?
 
-The academy's information and enquiry website is live. The wider studio platform has substantial implementation and local integration evidence; its complete operational activation and acceptance remain in progress. This case explains decisions and delivery boundaries through documentation and redrawn diagrams. The application source remains private.
+That question shaped my work on El Camino. The same team also runs Velvet, where a custom request often needs an artist’s review and a quote before anyone can promise an appointment.
 
-## My responsibility
+## What I built
 
-I work across product definition, UX, visual direction and implementation. I translated conversations with the owner and reception team into rules and priorities, explored design alternatives, directed the visual system and developed public interfaces and shared operational workflows. I also proposed product ideas such as a personalized certificate connected to the digital journey.
+I worked with the owner and reception staff to translate how they take enquiries, price work and organise appointments into two public websites and a shared staff panel. I designed the customer journeys, prototyped galleries and forms, and implemented the interfaces, server operations and database rules. The team supplied the studio policies and content.
 
-The businesses, services and domain knowledge belong to the client. Requirements and content came from the client and team; some decisions were mine, others were agreed or refined with them. I used AI-assisted research, prototyping, implementation and review, alongside established libraries and components. My contribution includes selecting, adapting and integrating those resources, with decisions and verification recorded during development.
+| Customer journey | Decision in the software |
+| --- | --- |
+| [Velvet](https://velvetatto.com/) · Custom work | Keep the request, quote, acceptance and confirmed appointment distinct. Staff can tell what the customer has agreed to. |
+| [El Camino](https://elcaminotattoo.es/) · Individual and group visits | Collect a choice for each person. Plan eligible designs together and route exceptions to staff for review. |
+| [Academy](https://velvettattooacademy.es/) · Training | Let visitors review the programme and send an enquiry through a separately deployed site. |
 
-## The product problem
+![Concept sketches of the gallery, individual choices in a group and the reception queue](assets/velvet-wireframes.svg)
 
-The two studios serve different situations. Velvet supports local customers considering personal, sometimes more involved work. El Camino serves an international pilgrim audience, including groups choosing individual designs around a shared visit. The academy introduces a third journey: understanding a training offer and making an informed enquiry.
+These are redrawn wireframes. On the public sites I focused on browsing artwork, inspecting it on touchscreens and moving from a piece to a request. In the staff panel the most important information is what needs attention next.
 
-A useful digital presence needs to explain the right offer, build confidence and make the next action clear. The team then needs enough context to act: which studio, which person or group, what has been requested, what needs review and what is actually confirmed. Those needs shaped both the public experience and the internal tools.
+## What happens when two bookings compete?
 
-## Decisions that shaped the product
+I modelled each member’s duration and the available artists and workstations. With two stations, a third person can start when the first station is free, even if the second appointment is still in progress. The group reviews that schedule before committing.
 
-### 1. Distinct brand experiences with shared operations
+The browser’s availability result can go stale. At confirmation the server checks the submitted choices and PostgreSQL takes transaction-scoped locks, recalculates the itinerary and compares it with the one the group saw.
 
-I chose separate websites, content and journeys for the two studios. A single undifferentiated site would have made the presentation simpler, but weakened the distinction between local custom work and the pilgrim experience. Shared components and operational rules provide reuse, while brand composition remains separate. The trade-off is maintaining multiple experiences without allowing their data or business rules to diverge accidentally.
+| Failure | Behaviour I tested |
+| --- | --- |
+| Another booking takes a required slot | Roll back the entire group and offer another time. Nobody is left with a partial booking. |
+| The browser loses the response after the commit | Recover the original result. Replaying the same request preserves the appointments and times. |
+| A staff member changes availability | Check existing commitments and reject an outdated revision of the schedule. |
 
-### 2. Match the journey to the kind of appointment
+## Keeping the studios separate
 
-Velvet retains a request, review and quotation path where the work requires it. El Camino supports catalogue choices per person, including within a group, and confirmation depends on resolved choices and available capacity. I chose a common appointment system rather than separate agendas for each interface or channel. This adds explicit state transitions, but lets the team distinguish a received request from an agreed and confirmed appointment.
+I used **Next.js, React and TypeScript** in a pnpm/Turborepo workspace. The three studio apps share domain code and a server-only data layer built with **Drizzle and PostgreSQL**. The academy has its own deployment and enquiry flow.
 
-The diagram shows the designed journey. The studio flows remain subject to the integration and activation work described below.
+Server operations check the staff member’s permissions. PostgreSQL row-level security scopes records to the studio, and composite foreign keys prevent a child record from referencing another studio’s parent. One regression test runs a query with no studio filter under the application role. It should see only its own appointments, and zero rows outside the scoped transaction.
 
-```mermaid
-flowchart TD
-    V[Velvet website] --> VR[Describe a custom request]
-    VR --> Q[Team review and quotation]
-    Q --> A[Customer accepts the proposal]
-    C[El Camino website] --> CP[Choose a design per person]
-    CP --> CR[Review choices and resolve exceptions]
-    A --> K[Check capacity and confirm]
-    CR --> K
-    K --> P[Shared appointment and team agenda]
-    P --> F[Appointment preparation and digital consent]
-    F --> D[Document copy for the customer]
-    D -. Optional separate experience .-> S[Personalized keepsake certificate]
-```
+I also carried approved campaign information from web enquiries into the panel. Discarding that information must leave the customer free to submit a request.
 
-### 3. Let people review their choices before committing
+## Delivering a personalised keepsake
 
-I designed the catalogue journey around an individual choice for each group member, a reviewable summary and explicit next steps. A group is more than a quantity attached to one design: people may select different pieces or need individual review. The same principle appears in Academy enquiries, where visitors can review and edit their information before submission. This requires more state handling than a simple contact button, but preserves context and makes the meaning of submission clearer.
+I proposed a PDF keepsake for pilgrims after their visit. Each participant can receive their own copy. The keepsake uses a separate selection of data from the private consent documents.
 
-### 4. Connect a product idea to a useful workflow
+I separated **accepted by the email provider** from **delivered**. A background job prepares the file in private storage and sends a temporary link. Signed webhook events update the panel when the provider reports delivery or a bounce. Duplicate events are safe to replay. If an event arrives before the provider reference has been saved, the handler asks for a retry.
 
-I proposed generating a personalized pilgrim certificate from the digital workflow, turning a loose keepsake idea into a software-supported experience. Its presentation is separate from consent evidence, and participation is optional. The engineering needs include controlled data selection and document generation; it should not expose sensitive consent data or unrelated appointment information in a shareable keepsake. Generation is implemented, while the full real-world delivery cycle retains pending conditions. Sales, sharing and customer-return benefits remain hypotheses rather than measured outcomes.
+I rolled out delivery with a single controlled booking and checked the inbox, the PDF and the status in the panel before opening the queue. A delivery event alone cannot tell us whether the recipient read the document.
 
-### 5. Deliver the operational foundation before conversational automation
+## Assistant
 
-I prioritized the studio websites, shared panel and appointment workflow ahead of activating chatbots. Transactional appointment communications retain their own requirements. Future conversational entry points should use the same authorized operations and capacity rules, with a human handoff, rather than create another booking system. This preserves the broader vision while keeping the first operational delivery identifiable.
+**In development.** I built a conversational layer using the AI SDK and Zod. The model returns a structured proposal including intent, language, supporting references, appointment details and a suggested reply. Application code checks prices and times against the studio’s rules and the customer’s message.
 
-## UX, prototyping and visual direction
+For example, a well-formed response can still quote an unsupported price. The application discards that reply and uses approved wording or hands the conversation to a person. Staff handle custom tattoo quotes. I test these decisions offline with simulated model responses and keep live model evaluation separate.
 
-I explored alternative openings, gallery structures and protocol presentations through editable prototypes, then used representative desktop and mobile screens to decide the visual system. My work includes typography and hierarchy, brand composition, artwork browsing, image inspection, navigation and the transition from discovery to a request.
+## Verification
 
-Interactive gallery elements are selected and adapted for the task, with touch alternatives, keyboard behavior and reduced-motion handling in the implementation. A brand-led opening and a frequently used team panel need different emphasis: the panel prioritizes status, responsibility and next action. Navigation, localized routes and service pages also share a consistent information structure.
+On 14 December 2026, 92 selected database and integration tests passed locally across seven files, including group bookings, isolation, scheduling, attribution and delivery events. A separate local run passed 289 tests for the assistant core, including deterministic scenarios and simulated responses.
 
-![Redrawn schematic wireframes illustrating brand discovery, per-person choices and a team work queue; these are explanatory diagrams, not screenshots of the delivered interface.](assets/velvet-wireframes.svg)
-
-These schematic wireframes were redrawn for this case. They illustrate the responsibilities of the surfaces; they are not the original prototypes, production screenshots or evidence of final visual acceptance.
-
-## Architecture and delivery boundaries
-
-The studio applications share TypeScript domain rules and server-side data access, with authorization scoped to the actor and studio. The implementation uses Next.js/React, PostgreSQL, Drizzle and private document storage. Shared UI resources sit underneath distinct brand compositions. Academy currently has an independent information-and-enquiry delivery; shared ownership does not imply a completed technical integration.
-
-Solid connections below describe the implemented studio structure and Academy's separate route. The dashed connection represents the conversational integration direction, with production activation pending.
-
-```mermaid
-flowchart TD
-    V[Velvet website] --> O[Authorized server operations]
-    C[El Camino website] --> O
-    P[Team panel] --> O
-    O --> D[Shared domain rules]
-    D --> A[Studio-scoped data access]
-    A --> DB[(Operational database)]
-    A --> F[Private document storage]
-    AC[Academy website] --> E[Independent enquiry email delivery]
-    AT[Conversational assistance<br/>In development] -. Activation pending .-> O
-```
-
-| Part | State at this snapshot | Remaining boundary |
-| --- | --- | --- |
-| Velvet and El Camino public experiences | Implemented, with preview and local review evidence | Final delivery, visual acceptance and operational activation |
-| Shared panel, requests, quotations and agenda | Implemented and integrated locally, with focused and CI evidence | Complete destination checks, team acceptance and real operation |
-| Digital consent, document copies and certificate generation | Implemented with integration and failure-path evidence | Final real-data flow, applicable content and operational acceptance |
-| Academy information and enquiries | Independently published; enquiry delivery documented | Wider platform integration and remaining editorial scope; no enrolment or payment system claimed |
-| Conversational assistance | Common core and web-service work implemented in development | Durable integration and production activation; bots are not presented as operational |
-
-## Evidence and lessons
-
-The work is supported by dated decisions, prototype iterations, source review, focused behavior tests, database integration checks and CI records. Those checks cover specific versions and boundaries; they do not establish complete production acceptance, universal accessibility compliance or measured commercial results.
-
-The main lesson is to make business distinctions visible in both experience and implementation: audience-specific presentation, request versus confirmation, individual choices within a group, and implementation versus operation. That connection between product judgment, design and engineering is the contribution this case aims to show.
-
-Public example: [Velvet Academy information website](https://velvettattooacademy.es/).
+The three public websites were reachable. The staff panel and certificate rollout have deployment records. The checks above cover selected behaviour. They do not measure live model accuracy, sales or acceptance of every workflow. Client records and application code remain private.

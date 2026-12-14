@@ -1,87 +1,90 @@
-<h1 align="left">Hi 👋! My name is AGonzL and I'm a developer from Spain.</h1>
+# Alejandro González López
 
-<img src="https://raw.githubusercontent.com/aleglope/aleglope/output/snake.svg" alt="Animated GitHub contribution snake" />
+**Full-stack developer · TypeScript, PostgreSQL, applied AI & real-time systems**
 
-### Full-stack Web Developer · Real-time, AI & 3D
+Galicia, Spain · Open to remote roles in Europe and selected freelance projects
 
-Self-taught developer from Galicia. I started with Python scripts and went on to work on multilingual audio, payments, legacy integrations and 3D web experiences. I now build client platforms and personal tools, with a particular interest in how systems recover when an integration, connection or background job fails.
+[Español](README.es.md) · [Portfolio](https://www.aglwences.dev/) · [LinkedIn](https://www.linkedin.com/in/alejandrogonzlopez/) · [Email](mailto:agonzlopez.11@gmail.com) · [Freelance work](https://alewences.es/)
 
-📬 **Open to mid / senior full-stack roles (remote EU) and selected freelance work.**
+I build software for the people who run a business. I work directly with the team, design the customer journey and write the React, API and database code behind it. I’m particularly interested in what happens when two people book the last slot, a payment is retried or an AI assistant gets a detail wrong.
 
-🌐 [Portfolio](https://www.aglwences.dev) · 🧰 [Services](https://alewences.es)
+## Featured project · Velvet
 
-## Featured work
+**[Two tattoo studios, one appointment system](case-studies/velvet.md)** · Next.js, TypeScript, Drizzle, PostgreSQL
 
-🏗️ **[Production Systems Case Studies](https://github.com/aleglope/production-systems-case-studies)** — eight professional engineering case studies covering registration and payments, multilingual audio, on-demand printing, IoT presence and internal tools. Each case explains **my contribution, technical decisions and historical delivery scope**, distinguishing implementation, prototypes and mentorship. The archive contains documentation rather than proprietary source code.
+At Velvet, a custom piece starts with a conversation and a quote. At El Camino, a group of pilgrims may choose different designs for the same visit. I built separate websites and a shared staff panel to handle both workflows.
 
-**Start with:** [AudioNow](https://github.com/aleglope/production-systems-case-studies/blob/main/projects/audionow.md) for real-time audio and session ownership · [Online Registration](https://github.com/aleglope/production-systems-case-studies/blob/main/projects/online-registration.md) for payments and legacy coexistence · [PrintFlow](https://github.com/aleglope/production-systems-case-studies/blob/main/projects/printflow.md) for web-to-desktop printing.
+The hardest part was keeping a group together. I made the database recheck capacity when the group confirms. If the last slot has gone, the entire booking rolls back. If the booking succeeded but the browser lost the response, the customer can recover the original appointments.
 
-The AudioNow case separates the Palabra platform's documented live-session use from an OpenAI integration branch with unit tests and a configured canary environment. The eight cases have different delivery stages; Floor Planner documents my technical mentorship, with implementation by the intern.
+[Engineering decisions](case-studies/velvet.md) · [Velvet Tattoo Studio](https://velvetatto.com/) · [El Camino Tattoo](https://elcaminotattoo.es/) · [Velvet Academy](https://velvettattooacademy.es/)
 
-🏛️ **[RuralHackerMuseum](https://github.com/aleglope/RuralHackerMuseum)** — immersive 3D art gallery using React Three Fiber, LiDAR scans and generative AI. [Live demo](https://rural-hacker-museum.vercel.app).
+## AI in my products
 
-🦠 **[VirusInvaders LTS](https://github.com/aleglope/VirusInvaders)** — Unity/C# arcade game with modular enemy behavior, ScriptableObjects and custom HLSL shaders.
+| Project | What I built | Where the software checks the result |
+| --- | --- | --- |
+| [Studio assistant](case-studies/velvet.md#assistant) · in development | Structured replies using AI SDK and Zod | Check quoted prices and times against studio rules. Route custom quotes to staff. |
+| [Salon scheduling](case-studies/scheduling.md) · local pilot | Turn a transcribed request into an appointment draft | Match the service and time to the request, then check staff, chairs and washbasins for each phase. |
+| [Rastro](case-studies/rastro.md) · local prototype | Extract supplier offers in a Node.js worker and keep the evidence in SQLite | Compare complete orders and pause when a paid API call may have succeeded without a recorded response. |
+| [AudioNow](https://github.com/aleglope/production-systems-case-studies/blob/main/projects/audionow.md) · live sessions | Stream translated audio with NestJS, LiveKit, WebRTC and Palabra | Manage one translation client per room and language, detect stalled streams and reconnect. |
 
-## Current work & experiments · October 2026
+## Code you can inspect
 
-Current client work and personal experiments, with delivery status stated per project. Their source is not published here.
+- **[La Parrilla de Champi](https://laparrilladechampi.es/)** · Bilingual restaurant website. See [reservation tests](https://github.com/aleglope/La-Parrilla-de-champi/blob/main/__tests__/actions/reservas.test.ts), [placing 3D scans on a shelf](https://github.com/aleglope/La-Parrilla-de-champi/blob/main/lib/experience3d/meat-scan-placement.ts) and [keeping the viewer usable if AR fails](https://github.com/aleglope/La-Parrilla-de-champi/blob/main/__tests__/experience3d/meat-scan-dialog.test.tsx).
+- **[Rural Hacker Museum](https://rural-hacker-museum.vercel.app/)** · A React Three Fiber gallery with LiDAR scans and AI-generated characters. Explore the [model registry](https://github.com/aleglope/RuralHackerMuseum/blob/master/src/core/models/ModelRegistry.ts) and [camera framing on small screens](https://github.com/aleglope/RuralHackerMuseum/blob/master/src/components/museum/CameraManager.tsx).
 
-- **[Velvet ecosystem · client project](case-studies/velvet.md).** Product definition, audience positioning, customer journeys, wireframes, visual direction and full-stack development across two studio websites, an academy site and shared operational tools. I also proposed a personalized certificate experience connected to the digital workflow. The academy's information and enquiry site is live; the wider studio platform remains in integration and operational validation. [Read the case study](case-studies/velvet.md) · [Español](case-studies/velvet.es.md).
-- **[Rastro · local research prototype](case-studies/rastro.md).** Product definition and AI-assisted purchasing research with source-linked evidence, explicit comparison rules and recoverable background jobs. The adaptive engine is implemented locally; commercial accuracy and large real-world searches remain unvalidated. The broader B2B procurement workflow is a documented next increment. [Case study](case-studies/rastro.md) · [Español](case-studies/rastro.es.md).
-- **[combivideo · experimental media project](case-studies/combivideo.md).** Product definition and development of a creator-controlled video system with a shared manifest, reproducible playback, authoring and bounded exports. Export/embed has recorded acceptance; device checks, authoring delivery and end-to-end generative workflows retain validation gates. [Case study](case-studies/combivideo.md) · [Español](case-studies/combivideo.es.md).
+## Backend & integrations
+
+For events, I worked on [registration and payments](https://github.com/aleglope/production-systems-case-studies/blob/main/projects/online-registration.md), keeping a stable payment attempt across Redsys retries and queuing writes to FileMaker. For [PrintFlow](https://github.com/aleglope/production-systems-case-studies/blob/main/projects/printflow.md), I connected a web kiosk to an Electron print client with locally prepared badges for offline use.
+
+[Eight professional case studies](https://github.com/aleglope/production-systems-case-studies) cover my role, implementation and delivery stage for each system, including prototypes and technical mentorship. Client source code stays private where required.
+
+## How I use AI to develop software
+
+I use Codex and Claude Code to explore a codebase, compare approaches and implement small changes in parallel. I give each agent the relevant code, constraints and acceptance criteria. I review the diff and test the failure cases. For AudioNow, I used separate reviews for session leaks and database migrations.
+
+In one Velvet regression test, I query appointments **without a studio filter** to verify that PostgreSQL still isolates each studio’s data.
+
+[Engineering workflow](https://github.com/aleglope/production-systems-case-studies/blob/main/METHODOLOGY.md) · [Testing and validation](https://github.com/aleglope/production-systems-case-studies/blob/main/TESTING.md)
 
 <details>
-<summary>Other prototypes</summary>
+<summary>More projects and experiments</summary>
 
-- **Music IA:** local TypeScript tooling for AI music generation with replaceable providers and persisted, resumable jobs. The broader music-video and publishing workflow remains in development.
-- **Wentwit:** a Twitch-to-social prototype for fan-attributed thank-you images, with an approval queue. Current work addresses integration and recovery; the live generation-to-publication workflow is still being validated.
+- [combivideo](case-studies/combivideo.md) · The same manifest and seed reproduce a particular edit across playback and export.
+- [Beirocor](https://beirocor.es/) · Bilingual site for a local trades business, with project galleries and local SEO.
+- [Groove In Club](https://github.com/aleglope/grooveInclub) · Next.js site for music events in Galicia.
+- [VirusInvaders](https://github.com/aleglope/VirusInvaders) · Unity, C#, ScriptableObjects and custom HLSL shaders.
+- **Billing** · Subscription and payment reconciliation in development with a Mollie adapter, including recovery after a lost provider response.
+- **Music IA and Wentwit** · Experiments with resumable generation jobs and human approval before social publishing.
 
 </details>
 
-## Client work & showcases
+<details>
+<summary>Technologies and tools by area</summary>
 
-I also work on design, implementation, SEO and deployment for small businesses.
+I work primarily with TypeScript, React, Next.js, Node.js and PostgreSQL. These tools span professional projects, prototypes and training.
 
-- 🍔 **[La Parrilla de Champi](https://www.laparrilladechampi.es)** — bilingual ES/GL restaurant website with Next.js, Three.js and motion.
-- 🎵 **[Groove In Club](https://grooveinclub.es)** — Next.js web platform for an electronic-music events club in Galicia.
-- 💈 **NOVA Barber Studio** — a showcase build for a deliberately fictional brand, with multi-location content and a chatbot demonstration. This is a sample project rather than a client deployment.
-
-## How I work
-
-- **Model the problem before expanding the implementation:** clarify users, data ownership, constraints and acceptance criteria.
-- **Use AI assistance for scoped tasks:** research, implementation and review, with project instructions and explicit boundaries. Specialized review tooling has supported work on translation sessions and database migrations.
-- **Check behavior and failure paths:** typed contracts, focused tests, integration checks and human review, with delivery limits recorded per project.
-
-[Engineering methodology](https://github.com/aleglope/production-systems-case-studies/blob/main/METHODOLOGY.md) · [Testing and validation](https://github.com/aleglope/production-systems-case-studies/blob/main/TESTING.md)
-
-## Stack & tools
-
-Technologies used across professional work, personal projects and learning. The linked projects give the context for each implementation.
+I started with Python scripts and later studied AWS DevOps at CNTG in Galicia.
 
 **Languages**
 
 <img src="https://skillicons.dev/icons?i=ts,js,python,java,cs,cpp" height="48" alt="TypeScript, JavaScript, Python, Java, C sharp and C plus plus" />
 
-**Frontend & 3D**
+**Frontend and 3D**
 
 <img src="https://skillicons.dev/icons?i=react,nextjs,angular,threejs,tailwind,html,css" height="48" alt="React, Next.js, Angular, Three.js, Tailwind, HTML and CSS" />
 
-**Backend & data**
+**Backend and data**
 
 <img src="https://skillicons.dev/icons?i=nodejs,nestjs,postgres,supabase,prisma,redis,mysql,graphql" height="48" alt="Node.js, NestJS, PostgreSQL, Supabase, Prisma, Redis, MySQL and GraphQL" />
 
-**Cloud, DevOps & testing**
+**Infrastructure and testing**
 
 <img src="https://skillicons.dev/icons?i=aws,docker,kubernetes,terraform,vercel,githubactions,git,jest,vitest,electron" height="48" alt="AWS, Docker, Kubernetes, Terraform, Vercel, GitHub Actions, Git, Jest, Vitest and Electron" />
 
-**Game development & creative tools**
+**Games and design**
 
 <img src="https://skillicons.dev/icons?i=unity,unreal,blender,figma" height="48" alt="Unity, Unreal Engine, Blender and Figma" />
 
-Additional project tools include LiveKit, Drizzle, Zod, FileMaker Data API, Puppeteer, React Three Fiber and Rapier. **Learning background:** AWS DevOps Engineer – Professional training at CNTG / Xunta de Galicia (2024), alongside continued work on English and creative coding.
+</details>
 
-## Get in touch
-
-<a href="mailto:agonzlopez.11@gmail.com"><img src="https://img.shields.io/static/v1?message=Email%20me&logo=gmail&label=&color=D14836&logoColor=white&labelColor=&style=for-the-badge" height="35" alt="Email me" /></a>
-<a href="https://www.linkedin.com/in/alejandrogonzlopez/"><img src="https://img.shields.io/static/v1?message=LinkedIn&logo=linkedin&label=&color=0077B5&logoColor=white&labelColor=&style=for-the-badge" height="35" alt="LinkedIn" /></a>
-<a href="https://github.com/aleglope/production-systems-case-studies"><img src="https://img.shields.io/static/v1?message=Case%20Studies&logo=github&label=&color=181717&logoColor=white&labelColor=&style=for-the-badge" height="35" alt="Case studies" /></a>
+<img src="https://raw.githubusercontent.com/aleglope/aleglope/output/snake.svg" alt="Animated GitHub contribution snake" />

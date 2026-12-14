@@ -1,9 +1,9 @@
 # Rastro: investigación de compras con evidencia y recuperación
 
-[Volver al perfil](../README.md) · [English](rastro.md)
+[Volver al perfil](../README.es.md) · [English](rastro.md)
 
 **Proyecto personal · definición de producto, UX de investigación y desarrollo full-stack**  
-**Fecha de corte: 29 de octubre de 2026**
+**Implementación de octubre de 2026 · Pruebas revisadas en diciembre**
 
 Rastro es una aplicación local para investigar productos y proveedores. Convierte un nombre, referencia, enlace o fotografía en una ficha de compra que el usuario confirma y presenta hallazgos con evidencia y condiciones pendientes. Su reto central es explicar una decisión cuando identidad, compatibilidad, entrega y costes siguen siendo inciertos.
 
@@ -52,6 +52,8 @@ flowchart TD
 
 La comparación contempla packs completos, cantidades, impuestos, transporte, mínimos, moneda y condiciones relevantes. Precio de producto y total del pedido entregado tienen significados distintos. La falta de evidencia deja pendiente el total correspondiente; un ahorro necesita una referencia comparable. Esto limita cuándo la interfaz puede dar una respuesta definitiva, pero facilita evaluarla. Un cálculo exacto no compensa identificar mal un producto o utilizar un dato sin confirmar.
 
+En una prueba, la tienda necesita tres unidades y el proveedor solo vende lotes de dos. El pedido mínimo que cubre la compra son dos lotes, es decir, cuatro unidades. Si faltan los portes, el coste final queda pendiente.
+
 ### 5. Tratar una llamada pagada incierta como decisión de recuperación
 
 La investigación utiliza un worker local separado, trabajos persistentes y un diario de operaciones pagadas. Las respuestas conocidas pueden reutilizarse tras una interrupción. Cuando el proveedor puede haber cobrado pero falta su respuesta, la ejecución se pausa en lugar de repetir automáticamente la llamada. Reintentar exige reconocer esa incertidumbre y conserva la reserva anterior. Se incorpora una decisión humana para evitar un gasto duplicado sin examinar.
@@ -94,7 +96,7 @@ React, una API Node.js, un worker y SQLite conectan identificación y extracció
 
 ## Evidencia y aprendizajes
 
-El registro de implementación es del 23 de octubre y los requisitos posteriores, del 26. Las comprobaciones históricas de comportamiento, persistencia, recuperación y navegador no se repitieron para este caso. La evaluación de desarrollo utilizó ejemplos sintéticos y etiquetas asistidas; no es un benchmark comercial independiente.
+El 14 de diciembre de 2026 pasaron 37 pruebas locales seleccionadas sobre compras, fuentes, persistencia y recuperación. Una simula la interrupción entre la extracción de una página y la respuesta del modelo. Al reabrir el trabajo, el sistema conserva la extracción y evita repetir la llamada de coste incierto. Estas pruebas usan datos controlados. La evaluación comercial independiente sigue pendiente.
 
 Los ensayos reales pequeños no confirmaron ofertas plenamente aptas ni un ahorro material en esa muestra. La investigación real de 200–300 páginas y la precisión comercial general siguen sin validar. El caso distingue decisiones, implementación y validación pendiente.
 

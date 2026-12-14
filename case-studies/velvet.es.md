@@ -1,106 +1,63 @@
-# Velvet: decisiones de producto, diseño y operación compartida
+# Velvet · Dos estudios de tatuajes y una agenda compartida
 
-[Volver al perfil](../README.md) · [English](velvet.md)
+[Perfil](../README.es.md) · [English](velvet.md) · [Velvet Tattoo Studio](https://velvetatto.com/) · [El Camino Tattoo](https://elcaminotattoo.es/) · [Velvet Academy](https://velvettattooacademy.es/)
 
-**Proyecto para cliente · definición de producto, UX, dirección visual y desarrollo full-stack**  
-**Fecha de corte: 27 de octubre de 2026**
+**Proyecto para cliente · Diseño de producto, desarrollo full-stack y despliegue · Diciembre de 2026**
 
-Estoy desarrollando un ecosistema digital alrededor de Velvet Tattoo Studio, El Camino Tattoo y su academia. Mi trabajo conecta el posicionamiento ante sus públicos, los recorridos del cliente y las webs interactivas con las herramientas que permiten gestionar solicitudes, citas y documentos. Uno de los retos centrales es conservar la experiencia de cada marca y ofrecer al equipo un sistema coherente detrás.
+Tres amigos terminan el Camino de Santiago y quieren tatuarse juntos. Cada uno elige un diseño distinto. El estudio tiene dos puestos disponibles. ¿Les da tiempo a los tres? ¿Qué ocurre si otra persona reserva uno de los huecos mientras el grupo decide?
 
-La web informativa y de consultas de la academia está publicada. La plataforma de los estudios tiene una implementación importante y evidencia de integración local; su activación y aceptación operativa completas siguen en curso. Este caso explica decisiones y límites de entrega mediante documentación y diagramas redibujados. El código de las aplicaciones permanece privado.
+Esa pregunta marcó el desarrollo de El Camino. El mismo equipo gestiona Velvet, donde un trabajo personalizado suele requerir una valoración y un presupuesto antes de poder ofrecer una cita.
 
-## Mi responsabilidad
+## Qué desarrollé
 
-Trabajo en definición de producto, UX, dirección visual e implementación. Traduje conversaciones con el propietario y recepción en reglas y prioridades, exploré alternativas de diseño, dirigí el sistema visual y desarrollé interfaces públicas y recorridos operativos compartidos. También propuse ideas de producto, como un certificado personalizado conectado al recorrido digital.
+Trabajé con el propietario y el equipo de recepción para trasladar su forma de atender consultas, presupuestar y organizar citas a dos webs y un panel compartido. Diseñé los recorridos, preparé prototipos de galerías y formularios y programé las interfaces, las operaciones de servidor y las reglas de la base de datos. El equipo aportó el contenido y los criterios del estudio.
 
-Los negocios, servicios y conocimiento del sector pertenecen al cliente. Los requisitos y contenidos proceden del cliente y del equipo; algunas decisiones fueron mías y otras se acordaron o refinaron con ellos. Utilicé asistencia de IA para investigación, prototipado, implementación y revisión, junto con librerías y componentes existentes. Mi aportación incluye seleccionar, adaptar e integrar esos recursos, conservando las decisiones y su verificación durante el desarrollo.
+| Recorrido | Decisión de producto |
+| --- | --- |
+| [Velvet](https://velvetatto.com/) · Trabajos personalizados | Distinguir solicitud, presupuesto, aceptación y cita confirmada para que recepción sepa qué ha aceptado el cliente. |
+| [El Camino](https://elcaminotattoo.es/) · Visitas individuales y en grupo | Recoger la elección de cada persona, planificar juntas las piezas que lo permiten y trasladar las excepciones al equipo. |
+| [Academia](https://velvettattooacademy.es/) · Formación | Permitir que el visitante consulte el programa y envíe una solicitud desde una web independiente. |
 
-## El problema de producto
+![Esquemas de la galería, las elecciones por persona y la cola de trabajo de recepción](assets/velvet-wireframes.es.svg)
 
-Los dos estudios atienden situaciones diferentes. Velvet se dirige a clientes locales que valoran trabajos personales, en ocasiones de mayor elaboración. El Camino atiende a un público peregrino internacional, incluidos grupos que eligen diseños individuales para una visita compartida. La academia introduce un tercer recorrido: comprender una oferta formativa y realizar una consulta informada.
+Redibujé estos esquemas para explicar el diseño. En las webs prioricé la exploración de obras, el detalle en pantallas táctiles y el paso de una pieza a una solicitud. En el panel, recepción necesita saber qué requiere atención y cuál es el siguiente paso.
 
-Una presencia digital útil debe explicar la oferta adecuada, generar confianza y aclarar el siguiente paso. Después, el equipo necesita contexto para actuar: qué estudio, qué persona o grupo, qué se ha solicitado, qué necesita revisión y qué está realmente confirmado. Estas necesidades dieron forma tanto a la experiencia pública como a las herramientas internas.
+## Qué pasa cuando dos reservas compiten por un hueco
 
-## Decisiones que dieron forma al producto
+Modelé la duración de cada pieza, la disponibilidad de los artistas y los puestos físicos. Si hay dos puestos, la tercera persona puede empezar cuando queda libre el primero, aunque la segunda siga tatuándose. El grupo revisa el horario antes de confirmar.
 
-### 1. Experiencias de marca distintas con una operación compartida
+La disponibilidad que muestra el navegador puede quedar desactualizada. Al confirmar, el servidor valida las elecciones y PostgreSQL bloquea los recursos durante la transacción, recalcula el itinerario y lo compara con el que vio el grupo.
 
-Elegí webs, contenidos y recorridos separados para los dos estudios. Una única web indiferenciada habría simplificado la presentación, pero habría debilitado la distinción entre el trabajo personalizado local y la experiencia del peregrino. Los componentes y las reglas operativas compartidos permiten reutilizar recursos, mientras la composición de cada marca permanece separada. La contrapartida es mantener varias experiencias sin que sus datos o reglas de negocio diverjan accidentalmente.
+| Incidencia | Comportamiento que probé |
+| --- | --- |
+| Otra reserva ocupa un hueco necesario | Se revierte la operación completa y se ofrece otra hora. El grupo evita quedarse con una reserva parcial. |
+| El navegador pierde la respuesta después de guardar | Se recupera el resultado original. Repetir la misma petición conserva las citas y sus horas. |
+| El equipo cambia la disponibilidad | El sistema comprueba los compromisos existentes y rechaza una revisión desactualizada del horario. |
 
-### 2. Adaptar el recorrido al tipo de cita
+## Cómo separé los datos de los estudios
 
-Velvet conserva un recorrido de solicitud, revisión y presupuesto cuando el trabajo lo requiere. El Camino permite elegir piezas de catálogo por persona, también dentro de un grupo, y la confirmación depende de resolver las elecciones y disponer de capacidad. Elegí un sistema de citas común frente a agendas separadas para cada interfaz o canal. Esto introduce transiciones de estado explícitas y permite al equipo distinguir una solicitud recibida de una cita acordada y confirmada.
+Utilicé **Next.js, React y TypeScript** en un monorepo con pnpm y Turborepo. Las dos webs de los estudios y el panel comparten reglas de negocio y una capa de acceso a datos exclusiva del servidor con **Drizzle y PostgreSQL**. La academia tiene su propio despliegue y recorrido de consultas.
 
-El diagrama representa el recorrido diseñado. Los flujos de los estudios siguen sujetos al trabajo de integración y activación descrito más adelante.
+El servidor comprueba los permisos del personal. Las políticas de seguridad por fila de PostgreSQL limitan el acceso por estudio y las claves foráneas compuestas impiden asociar registros de locales distintos. Una prueba consulta las citas sin filtrar por estudio, con el rol de la aplicación. Solo debe ver las citas propias y, fuera de la transacción que identifica al estudio, ninguna.
 
-```mermaid
-flowchart TD
-    V[Web de Velvet] --> VR[Describir una solicitud personalizada]
-    VR --> Q[Revisión y presupuesto del equipo]
-    Q --> A[El cliente acepta la propuesta]
-    C[Web de El Camino] --> CP[Elegir un diseño por persona]
-    CP --> CR[Revisar elecciones y resolver excepciones]
-    A --> K[Comprobar capacidad y confirmar]
-    CR --> K
-    K --> P[Cita y agenda compartidas del equipo]
-    P --> F[Preparación de la cita y consentimiento digital]
-    F --> D[Copia documental para el cliente]
-    D -. Experiencia opcional separada .-> S[Certificado personalizado de recuerdo]
-```
+También llevé al panel la información de procedencia permitida de las solicitudes web. Si se descarta esa información, el cliente debe poder enviar su solicitud igualmente.
 
-### 3. Permitir revisar las elecciones antes de comprometerse
+## De la idea del recuerdo a la entrega del PDF
 
-Diseñé el recorrido del catálogo alrededor de una elección individual para cada miembro del grupo, un resumen revisable y unos siguientes pasos explícitos. Un grupo implica más que indicar una cantidad sobre un mismo diseño: sus integrantes pueden elegir piezas distintas o necesitar revisión individual. El mismo principio aparece en las consultas de Academy, donde se puede revisar y editar la información antes de enviarla. Esto exige gestionar más estados que un simple botón de contacto, pero conserva el contexto y aclara qué significa el envío.
+Propuse entregar a los peregrinos un pergamino personalizado después de la visita. Cada participante puede recibir el suyo. El recuerdo utiliza una selección de datos independiente de los documentos privados de consentimiento.
 
-### 4. Conectar una idea de producto con un recorrido útil
+Distinguí **envío aceptado por el proveedor** y **entrega confirmada**. Una tarea en segundo plano prepara el archivo en almacenamiento privado y envía un enlace temporal. Los avisos firmados del proveedor actualizan el panel cuando se entrega el correo o se produce un rebote. El sistema reconoce avisos duplicados. Si el aviso llega antes de guardar la referencia del envío, pide al proveedor que lo reintente.
 
-Propuse generar un certificado personalizado del peregrino desde el recorrido digital, convirtiendo una idea de recuerdo en una experiencia apoyada por software. Su presentación está separada de la constancia del consentimiento y la participación es opcional. La ingeniería requiere seleccionar los datos de forma controlada y generar documentos; un recuerdo que se puede compartir no debe exponer datos sensibles del consentimiento ni información de la cita ajena a ese recuerdo. La generación está implementada, mientras el ciclo completo de entrega real conserva condiciones pendientes. Los posibles beneficios en ventas, difusión y retorno de clientes siguen siendo hipótesis, no resultados medidos.
+Antes de abrir la cola general, hice una prueba controlada con una única cita y comprobé el buzón, el PDF y el estado en el panel. El aviso de entrega por sí solo no permite saber si el destinatario leyó el documento.
 
-### 5. Entregar la base operativa antes de activar la automatización conversacional
+## Asistente
 
-Prioricé las webs de los estudios, el panel compartido y el recorrido de citas antes de activar chatbots. Las comunicaciones transaccionales de citas conservan sus propios requisitos. Las futuras entradas conversacionales deben utilizar las mismas operaciones autorizadas y reglas de capacidad, con derivación a una persona, en lugar de crear otro sistema de reservas. Así se conserva la visión del conjunto y se mantiene identificable la primera entrega operativa.
+**En desarrollo.** Implementé una capa conversacional con AI SDK y Zod. El modelo propone una respuesta estructurada con intención, idioma, referencias, datos de la cita y texto para el cliente. El código contrasta precios y horas con las reglas del estudio y el mensaje recibido.
 
-## UX, prototipado y dirección visual
+Por ejemplo, una respuesta puede cumplir el esquema e incluir un precio sin respaldo. En ese caso la aplicación descarta el texto y utiliza una respuesta aprobada o deriva la conversación a una persona. El equipo valora los tatuajes personalizados. Pruebo estas decisiones sin conexión con respuestas simuladas y evalúo el modelo real por separado.
 
-Exploré alternativas de apertura, estructuras de galería y presentaciones del protocolo mediante prototipos editables. Después utilicé pantallas representativas de escritorio y móvil para decidir el sistema visual. Mi trabajo incluye tipografía y jerarquía, composición de marca, exploración de obras, inspección de imágenes, navegación y transición del descubrimiento a la solicitud.
+## Verificación
 
-Los elementos interactivos de la galería se seleccionan y adaptan a la tarea, con alternativas táctiles, comportamiento de teclado y tratamiento del movimiento reducido en la implementación. Una apertura centrada en la marca y un panel que el equipo utiliza con frecuencia necesitan énfasis distintos: el panel prioriza estado, responsabilidad y siguiente acción. La navegación, las rutas localizadas y las páginas de servicios también comparten una estructura de información coherente.
+El 14 de diciembre de 2026 pasaron 92 pruebas locales seleccionadas de base de datos e integración en siete archivos. Cubren reservas de grupo, aislamiento, agenda, procedencia y avisos de entrega. En otra ejecución pasaron 289 pruebas del núcleo del asistente, incluidos escenarios deterministas y respuestas simuladas.
 
-![Wireframes esquemáticos redibujados que ilustran el descubrimiento de marca, la elección por persona y una bandeja de trabajo del equipo; son diagramas explicativos, no capturas de la interfaz entregada.](assets/velvet-wireframes.es.svg)
-
-Estos wireframes esquemáticos se redibujaron para este caso. Ilustran las responsabilidades de cada superficie; no son los prototipos originales, capturas de producción ni evidencia de aceptación visual final.
-
-## Arquitectura y límites de entrega
-
-Las aplicaciones de los estudios comparten reglas de dominio en TypeScript y acceso a datos en servidor, con autorización según el actor y el estudio. La implementación utiliza Next.js/React, PostgreSQL, Drizzle y almacenamiento privado de documentos. Los recursos de UI compartidos sirven de base a composiciones de marca diferentes. Academy tiene actualmente una entrega independiente de información y consultas; pertenecer al mismo conjunto no implica que su integración técnica esté terminada.
-
-Las conexiones continuas del diagrama describen la estructura implementada de los estudios y el recorrido separado de Academy. La conexión discontinua representa la dirección de integración conversacional, con activación en producción pendiente.
-
-```mermaid
-flowchart TD
-    V[Web de Velvet] --> O[Operaciones autorizadas en servidor]
-    C[Web de El Camino] --> O
-    P[Panel del equipo] --> O
-    O --> D[Reglas de dominio compartidas]
-    D --> A[Acceso a datos por estudio]
-    A --> DB[(Base de datos operativa)]
-    A --> F[Almacenamiento privado de documentos]
-    AC[Web de Academy] --> E[Entrega independiente de consultas por email]
-    AT[Asistencia conversacional<br/>En desarrollo] -. Activación pendiente .-> O
-```
-
-| Parte | Estado en esta fecha de corte | Límite pendiente |
-| --- | --- | --- |
-| Experiencias públicas de Velvet y El Camino | Implementadas, con evidencia de preview y revisión local | Entrega final, aceptación visual y activación operativa |
-| Panel compartido, solicitudes, presupuestos y agenda | Implementados e integrados localmente, con evidencia focal y de CI | Comprobaciones completas en destino, aceptación del equipo y operación real |
-| Consentimiento digital, copias documentales y generación de certificados | Implementados con evidencia de integración y comportamiento ante fallos | Flujo final con datos reales, contenido aplicable y aceptación operativa |
-| Información y consultas de Academy | Publicadas de forma independiente; entrega de consultas documentada | Integración con el conjunto y alcance editorial restante; no se presenta como sistema de matrículas o pagos |
-| Asistencia conversacional | Núcleo común y trabajo de servicio web implementados en desarrollo | Integración persistente y activación en producción; los bots no se presentan como operativos |
-
-## Evidencia y aprendizajes
-
-El trabajo está respaldado por decisiones fechadas, iteraciones de prototipos, revisión de fuentes, pruebas focales de comportamiento, comprobaciones de integración con la base de datos y registros de CI. Estas comprobaciones cubren versiones y límites concretos; no acreditan aceptación completa en producción, conformidad universal de accesibilidad ni resultados comerciales medidos.
-
-El principal aprendizaje es hacer visibles las distinciones del negocio tanto en la experiencia como en la implementación: presentación por público, solicitud frente a confirmación, elecciones individuales dentro de un grupo e implementación frente a operación. Esa conexión entre criterio de producto, diseño e ingeniería es la aportación que este caso busca mostrar.
-
-Ejemplo público: [web informativa de Velvet Academy](https://velvettattooacademy.es/).
+Las tres webs públicas estaban accesibles. Hay registros del despliegue del panel y de la puesta en marcha de la entrega de pergaminos. Las pruebas cubren comportamientos concretos. Quedan fuera la precisión del modelo en conversaciones reales, los resultados comerciales y la aceptación de todos los recorridos. El código de la aplicación y los datos de clientes permanecen privados.
